@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SoundPay Bolivia | Optimización con Método de la Gran M</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="badge-ubi">UBI · Investigación Operativa</span>
+        <h1>SoundPay Bolivia — Optimización de Aprovisionamiento</h1>
+        <p>Sistema Web de Programación Lineal con el Método de la Gran M</p>
+      </div>
+      <div class="topbar-actions no-print">
+        <button id="btn-reset" class="btn btn-secondary" type="button">Restaurar Caso Base PDF</button>
+        <button id="btn-csv" class="btn btn-secondary" type="button">Exportar CSV (Excel)</button>
+        <button id="btn-print" class="btn btn-outline" type="button">Imprimir / PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Panel de configuración -->
+    <section class="card">
+      <div class="card-header">
+        <h2>1. Parámetros Técnicos, Comerciales y Restricciones</h2>
+        <div class="mode-selector">
+          <label for="select-modo">Objetivo del Modelo:</label>
+          <select id="select-modo">
+            <option value="min_costo">Modo Académico (PDF): Minimizar Costo de Adquisición</option>
+            <option value="max_comision">Modo Gerencial: Maximizar Comisiones Mensuales (1%)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="global-grid">
+        <div class="field">
+          <label for="input-horas">Capacidad del Taller (horas/mes)</label>
+          <input id="input-horas" type="number" step="0.5" min="1" value="250" />
+        </div>
+        <div class="field">
+          <label for="input-presupuesto">Presupuesto Envíos Gratuitos (Bs/mes)</label>
+          <input id="input-presupuesto" type="number" step="100" min="1" value="7500" />
+        </div>
+        <div class="field">
+          <label for="input-envio">Costo Unitario de Envío (Bs/equipo)</label>
+          <input id="input-envio" type="number" step="1" min="0" value="30" />
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="param-table">
+          <thead>
+            <tr>
+              <th>Var.</th>
+              <th>Modelo de Terminal</th>
+              <th>Costo Base (Bs)</th>
+              <th>Tiempo Taller (h)</th>
+              <th>Meta Mínima (unid.)</th>
+              <th>Cobros Est./Mes (Bs)</th>
+              <th>Comisión (%)</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-modelos"></tbody>
+        </table>
+      </div>
+
+      <div class="form-footer no-print">
+        <button id="btn-resolver" class="btn btn-primary" type="button">
+          Resolver con Método de la Gran M
+        </button>
+      </div>
+    </section>
+
+    <!-- Estado de solución -->
+    <div id="status-banner" class="status-banner hidden" role="status"></div>
+
+    <!-- Navegación por vistas -->
+    <nav class="tabs no-print" aria-label="Vistas de resultados">
+      <button class="tab-btn active" data-tab="resumen" type="button">Resumen y Sensibilidad</button>
+      <button class="tab-btn" data-tab="granm" type="button">Tablas Gran M Paso a Paso</button>
+      <button class="tab-btn" data-tab="graficos" type="button">Gráficos Financieros</button>
+    </nav>
+
+    <!-- Vista 1: Resumen y sensibilidad -->
+    <section id="tab-resumen" class="tab-panel active">
+      <div class="kpi-grid" id="kpi-grid"></div>
+
+      <div class="two-col">
+        <article class="card">
+          <h3>Modelo Canónico Formulado</h3>
+          <div id="canonical-box" class="canonical-box"></div>
+        </article>
+
+        <article class="card">
+          <h3>Plan Óptimo y Uso de Recursos</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Concepto</th>
+                  <th>Resultado</th>
+                  <th>Detalle</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-plan"></tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+
+      <article class="card">
+        <h3>Análisis de Sensibilidad y Precios Sombra</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Recurso / Restricción</th>
+                <th>Precio Sombra (Fila Z)</th>
+                <th>Interpretación</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-sombra"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- Vista 2: Tablas Gran M -->
+    <section id="tab-granm" class="tab-panel">
+      <div class="card legend-card">
+        <strong>Leyenda de Pivoteo:</strong>
+        <span class="pill pill-enter">Columna que entra</span>
+        <span class="pill pill-leave">Fila que sale</span>
+        <span class="pill pill-pivot">Elemento Pivote</span>
+      </div>
+      <div id="iteraciones-container"></div>
+    </section>
+
+    <!-- Vista 3: Gráficos -->
+    <section id="tab-graficos" class="tab-panel">
+      <div class="two-col">
+        <article class="card chart-card">
+          <h3>Curva de Recuperación de la Inversión (Payback)</h3>
+          <p class="chart-sub">Flujo de caja neto acumulado a 12 meses (Inversión inicial vs. Comisiones)</p>
+          <canvas id="chart-payback" width="620" height="360"></canvas>
+        </article>
+
+        <article class="card chart-card">
+          <h3>Comparativa Unitaria por Dispositivo</h3>
+          <p class="chart-sub">Costo de Hardware vs. Envío Gratuito vs. Comisión Mensual</p>
+          <canvas id="chart-comparativa" width="620" height="360"></canvas>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Proyecto Académico de Investigación Operativa · Universidad Boliviana de Informática (2026)
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
