@@ -27,25 +27,25 @@ class TestGranM(unittest.TestCase):
         self.assertEqual(len(res["iteraciones"]), 4)
 
         paso0 = res["iteraciones"][0]
-        self.assertEqual(paso0["entra"], "x1")
-        self.assertEqual(paso0["sale"], "A1")
+        self.assertEqual(paso0["entra"], "x3")
+        self.assertEqual(paso0["sale"], "A3")
         self.assertEqual(paso0["fila_z"][-1], "-200M")
 
         final = res["iteraciones"][-1]
-        self.assertEqual(final["fila_z"][-1], "-83600")
+        self.assertEqual(final["fila_z"][-1], "-97400")
 
         r = res["resumen"]
         self.assertEqual(r["cantidades"], {"x1": 100.0, "x2": 60.0, "x3": 40.0})
         self.assertEqual(r["total_equipos"], 200.0)
-        self.assertEqual(r["valor_objetivo"], 83600.0)
+        self.assertEqual(r["valor_objetivo"], 97400.0)
         self.assertEqual(r["costo_envios"], 6000.0)
-        self.assertEqual(r["inversion_total"], 89600.0)
+        self.assertEqual(r["inversion_total"], 103400.0)
         self.assertEqual(r["horas_usadas"], 190.0)
         self.assertEqual(r["holgura_taller"], 60.0)
         self.assertEqual(r["holgura_envios"], 1500.0)
         self.assertEqual(r["ingreso_mensual"], 36800.0)
-        self.assertEqual(r["payback_meses"], 2.43)
-        self.assertEqual(r["payback_dias"], 73)
+        self.assertEqual(r["payback_meses"], 2.81)
+        self.assertEqual(r["payback_dias"], 84)
 
     def test_modo_gerencial_max_comision(self) -> None:
         payload = default_payload()
@@ -115,7 +115,7 @@ class TestServidorHTTP(unittest.TestCase):
         with urllib.request.urlopen(req) as resp:
             self.assertEqual(resp.status, 200)
             data = json.loads(resp.read().decode("utf-8"))
-            self.assertEqual(data["resumen"]["valor_objetivo"], 83600.0)
+            self.assertEqual(data["resumen"]["valor_objetivo"], 97400.0)
 
     def test_post_error_400(self) -> None:
         payload = default_payload()

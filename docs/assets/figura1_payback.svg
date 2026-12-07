@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" width="760" height="420" font-family="Carlito, Liberation Sans, DejaVu Sans, sans-serif">
+  <rect width="760" height="420" fill="#ffffff"/>
+  <text x="380.0" y="22" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f2a4a">
+    Análisis de Retorno de Inversión (Payback) por Comisiones Transaccionales (1%)
+  </text>
+  <text x="380.0" y="40" text-anchor="middle" font-size="13" fill="#334155">
+    Modelo de Terminales Parlantes SoundPay Bolivia
+  </text>
+
+  <rect x="85" y="50" width="645" height="315" fill="none" stroke="#94a3b8" stroke-width="1"/>
+  <line x1="85" y1="351.9" x2="730" y2="351.9" stroke="#d9e2ec" stroke-dasharray="3,3" stroke-width="1"/><text x="75" y="355.9" text-anchor="end" font-size="12" fill="#334155">-100.000</text><line x1="85" y1="286.2" x2="730" y2="286.2" stroke="#d9e2ec" stroke-dasharray="3,3" stroke-width="1"/><text x="75" y="290.2" text-anchor="end" font-size="12" fill="#334155">0</text><line x1="85" y1="220.6" x2="730" y2="220.6" stroke="#d9e2ec" stroke-dasharray="3,3" stroke-width="1"/><text x="75" y="224.6" text-anchor="end" font-size="12" fill="#334155">100.000</text><line x1="85" y1="155.0" x2="730" y2="155.0" stroke="#d9e2ec" stroke-dasharray="3,3" stroke-width="1"/><text x="75" y="159.0" text-anchor="end" font-size="12" fill="#334155">200.000</text><line x1="85" y1="89.4" x2="730" y2="89.4" stroke="#d9e2ec" stroke-dasharray="3,3" stroke-width="1"/><text x="75" y="93.4" text-anchor="end" font-size="12" fill="#334155">300.000</text><line x1="85.0" y1="50" x2="85.0" y2="365" stroke="#e2e8f0" stroke-dasharray="3,3" stroke-width="1"/><text x="85.0" y="385" text-anchor="middle" font-size="12" fill="#334155">0</text><line x1="192.5" y1="50" x2="192.5" y2="365" stroke="#e2e8f0" stroke-dasharray="3,3" stroke-width="1"/><text x="192.5" y="385" text-anchor="middle" font-size="12" fill="#334155">2</text><line x1="300.0" y1="50" x2="300.0" y2="365" stroke="#e2e8f0" stroke-dasharray="3,3" stroke-width="1"/><text x="300.0" y="385" text-anchor="middle" font-size="12" fill="#334155">4</text><line x1="407.5" y1="50" x2="407.5" y2="365" stroke="#e2e8f0" stroke-dasharray="3,3" stroke-width="1"/><text x="407.5" y="385" text-anchor="middle" font-size="12" fill="#334155">6</text><line x1="515.0" y1="50" x2="515.0" y2="365" stroke="#e2e8f0" stroke-dasharray="3,3" stroke-width="1"/><text x="515.0" y="385" text-anchor="middle" font-size="12" fill="#334155">8</text><line x1="622.5" y1="50" x2="622.5" y2="365" stroke="#e2e8f0" stroke-dasharray="3,3" stroke-width="1"/><text x="622.5" y="385" text-anchor="middle" font-size="12" fill="#334155">10</text><line x1="730.0" y1="50" x2="730.0" y2="365" stroke="#e2e8f0" stroke-dasharray="3,3" stroke-width="1"/><text x="730.0" y="385" text-anchor="middle" font-size="12" fill="#334155">12</text>
+
+  <!-- Línea de Equilibrio y vertical Payback -->
+  <line x1="85" y1="286.2" x2="730" y2="286.2" stroke="#c0392b" stroke-dasharray="6,4" stroke-width="1.8"/>
+  <line x1="236.0" y1="50" x2="236.0" y2="365" stroke="#16a34a" stroke-dasharray="3,4" stroke-width="2"/>
+
+  <!-- Curva de flujo -->
+  <polyline fill="none" stroke="#1d4ed8" stroke-width="3" points="85.0,354.1 138.8,330.0 192.5,305.8 246.2,281.7 300.0,257.5 353.8,233.4 407.5,209.2 461.2,185.1 515.0,160.9 568.8,136.8 622.5,112.6 676.2,88.5 730.0,64.3"/>
+
+  <!-- Punto de equilibrio -->
+  <circle cx="236.0" cy="286.2" r="6" fill="#16a34a" stroke="#064e3b" stroke-width="1.5"/>
+
+  <!-- Leyenda superior izquierda -->
+  <rect x="97" y="60" width="285" height="68" rx="5" fill="#ffffff" fill-opacity="0.92" stroke="#cbd5e1"/>
+  <line x1="109" y1="76" x2="135" y2="76" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="143" y="80" font-size="11.5" fill="#1e293b">Flujo de Caja Neto Acumulado (Bs)</text>
+  <line x1="109" y1="95" x2="135" y2="95" stroke="#c0392b" stroke-dasharray="6,4" stroke-width="1.8"/>
+  <text x="143" y="99" font-size="11.5" fill="#1e293b">Punto de Equilibrio (Breakeven = 0 Bs)</text>
+  <line x1="109" y1="114" x2="135" y2="114" stroke="#16a34a" stroke-dasharray="3,4" stroke-width="2"/>
+  <text x="143" y="118" font-size="11.5" fill="#1e293b">Retorno de Inversión (2,81 meses / ~84 días)</text>
+
+  <!-- Caja callout de equilibrio -->
+  <rect x="278.0" y="304.2" width="230" height="58" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/>
+  <line x1="278.0" y1="324.2" x2="244.0" y2="291.2" stroke="#064e3b" stroke-width="2"/>
+  <text x="290.0" y="322.2" font-size="11.5" font-weight="bold" fill="#064e3b">Punto de Equilibrio:</text>
+  <text x="290.0" y="337.2" font-size="11.5" fill="#064e3b">2,81 meses (84 días)</text>
+  <text x="290.0" y="352.2" font-size="11.5" fill="#064e3b">Inversión recuperada: 103.400 Bs</text>
+
+  <!-- Etiquetas de ejes -->
+  <text x="380.0" y="410" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1e293b">Meses de Operación Nacional</text>
+  <text x="20" y="210.0" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1e293b" transform="rotate(-90 20 210.0)">Beneficio Neto Acumulado (Bolivianos - Bs)</text>
+</svg>

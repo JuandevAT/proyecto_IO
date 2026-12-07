@@ -37,7 +37,7 @@
 
 #### B. Panel de Parámetros Técnicos, Comerciales y Restricciones
 * **Selector "Objetivo del Modelo":**
-  * *Modo Académico (PDF) — Minimizar Costo de Adquisición:* Busca la combinación más económica que cumple las cuotas mínimas y los límites operativos ($Z = 290x_1 + 390x_2 + 780x_3$).
+  * *Modo Académico (PDF) — Minimizar Costo de Adquisición:* Busca la combinación más económica que cumple las cuotas mínimas y los límites operativos ($Z = 390x_1 + 780x_2 + 290x_3$).
   * *Modo Gerencial — Maximizar Comisiones Mensuales (1%):* Aprovecha las horas libres del taller y el presupuesto sobrante para maximizar el ingreso recurrente mensual por comisiones ($W$).
 * **Restricciones Globales:** Permite modificar las horas disponibles del taller técnico (`h/mes`), el presupuesto máximo destinado a envíos gratuitos (`Bs/mes`) y el costo unitario de envío (`Bs/equipo`).
 * **Tabla de Modelos (`x1`, `x2`, `x3`):** Permite editar nombre, costo base (`Bs`), tiempo de configuración en taller (`h`), meta mínima mensual (`unidades`), cobros mensuales estimados (`Bs`) y porcentaje de comisión (`%`) de cada línea de terminales.

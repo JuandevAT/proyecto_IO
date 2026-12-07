@@ -98,7 +98,7 @@ def default_payload() -> dict[str, Any]:
             {
                 "id": "x1",
                 "nombre": "SoundBox Mini D",
-                "costo_base": 290,
+                "costo_base": 390,
                 "horas_taller": 0.5,
                 "cuota_minima": 100,
                 "cobros_mes": 8000,
@@ -107,7 +107,7 @@ def default_payload() -> dict[str, Any]:
             {
                 "id": "x2",
                 "nombre": "SoundBox Pro",
-                "costo_base": 390,
+                "costo_base": 780,
                 "horas_taller": 1.0,
                 "cuota_minima": 60,
                 "cobros_mes": 18000,
@@ -116,7 +116,7 @@ def default_payload() -> dict[str, Any]:
             {
                 "id": "x3",
                 "nombre": "SoundBox Lite",
-                "costo_base": 780,
+                "costo_base": 290,
                 "horas_taller": 2.0,
                 "cuota_minima": 40,
                 "cobros_mes": 45000,
