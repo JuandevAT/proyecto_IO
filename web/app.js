@@ -16,7 +16,7 @@ function fmtNum(val) {
 function showStatus(text, isError = false) {
   const banner = $("status-banner");
   banner.textContent = text;
-  banner.className = `status-banner ${isError ? "error" : "ok"}`;
+  banner.className = `mensaje-estado ${isError ? "error" : "ok"}`;
 }
 
 function renderModelInputs(modelos) {
@@ -78,61 +78,55 @@ function readPayloadFromForm() {
 function renderKPIs(res) {
   const r = res.resumen;
   const esMin = res.modo === "min_costo";
-  const cards = [
+  const items = [
     {
-      label: esMin ? "Costo Mínimo Equipos (Z*)" : "Comisión Máxima (W*)",
+      label: esMin ? "Costo mínimo (Z*)" : "Comisión máxima (W*)",
       value: fmtBs(r.valor_objetivo),
-      sub: `${fmtNum(r.total_equipos)} equipos mensuales`,
-      cls: "accent",
+      sub: `${fmtNum(r.total_equipos)} equipos en total`,
     },
     {
-      label: "Plan Óptimo (x₁, x₂, x₃)",
+      label: "Cantidades (x₁, x₂, x₃)",
       value: `${fmtNum(r.cantidades.x1)} / ${fmtNum(r.cantidades.x2)} / ${fmtNum(r.cantidades.x3)}`,
-      sub: "Mini D · Pro · Lite",
-      cls: "",
+      sub: "Mini D / Pro / Lite",
     },
     {
-      label: "Inversión Total (Hardware + Envíos)",
+      label: "Inversión total (con envíos)",
       value: fmtBs(r.inversion_total),
-      sub: `Envíos: ${fmtBs(r.costo_envios)}`,
-      cls: "",
+      sub: `Solo envíos: ${fmtBs(r.costo_envios)}`,
     },
     {
-      label: "Ingreso Mensual (Comisión)",
+      label: "Comisión mensual estimada",
       value: fmtBs(r.ingreso_mensual),
-      sub: "Flujo recurrente mensual",
-      cls: "accent",
+      sub: "Ingreso por mes",
     },
     {
-      label: "Retorno de Inversión (Payback)",
+      label: "Tiempo de recuperación (Payback)",
       value: r.payback_meses !== null ? `${r.payback_meses} meses` : "N/A",
-      sub: r.payback_dias !== null ? `Aprox. ${r.payback_dias} días` : "Sin comisiones",
-      cls: "gold",
+      sub: r.payback_dias !== null ? `Unos ${r.payback_dias} días aprox.` : "Sin comisiones",
     },
     {
-      label: "Holgura Taller y Envíos",
+      label: "Recursos sobrantes (holgura)",
       value: `${fmtNum(r.holgura_taller)} h | ${fmtBs(r.holgura_envios)}`,
-      sub: `Uso taller: ${fmtNum(r.horas_usadas)} / ${fmtNum(r.horas_disponibles)} h`,
-      cls: "",
+      sub: `Taller usado: ${fmtNum(r.horas_usadas)} de ${fmtNum(r.horas_disponibles)} h`,
     },
   ];
 
   const grid = $("kpi-grid");
   grid.innerHTML = "";
-  cards.forEach((c) => {
+  items.forEach((c) => {
     const div = document.createElement("div");
-    div.className = `kpi-card ${c.cls}`.trim();
+    div.className = "resumen-item";
 
     const lbl = document.createElement("div");
-    lbl.className = "kpi-label";
+    lbl.className = "resumen-titulo";
     lbl.textContent = c.label;
 
     const val = document.createElement("div");
-    val.className = "kpi-value";
+    val.className = "resumen-dato";
     val.textContent = c.value;
 
     const sub = document.createElement("div");
-    sub.className = "kpi-sub";
+    sub.className = "resumen-detalle";
     sub.textContent = c.sub;
 
     div.append(lbl, val, sub);
@@ -211,13 +205,14 @@ function renderIteraciones(iteraciones) {
 
   iteraciones.forEach((it) => {
     const card = document.createElement("article");
-    card.className = "card";
+    card.className = "iteracion-card";
 
     const h3 = document.createElement("h3");
     h3.textContent = it.titulo;
     card.appendChild(h3);
 
     const pNota = document.createElement("p");
+    pNota.className = "iteracion-nota";
     pNota.textContent = it.nota;
     card.appendChild(pNota);
 
@@ -345,9 +340,9 @@ function drawPaybackChart(res) {
   const yPos = (val) => pad.top + ((maxVal - val) / (maxVal - minVal || 1)) * plotH;
 
   // Grilla horizontal
-  ctx.strokeStyle = "#e2e8f0";
-  ctx.fillStyle = "#475569";
-  ctx.font = "12px Segoe UI, sans-serif";
+  ctx.strokeStyle = "#dddddd";
+  ctx.fillStyle = "#444444";
+  ctx.font = "12px Arial, sans-serif";
   ctx.lineWidth = 1;
   for (let i = 0; i <= 4; i++) {
     const v = minVal + ((maxVal - minVal) * i) / 4;
@@ -360,7 +355,16 @@ function drawPaybackChart(res) {
     ctx.fillText(Math.round(v).toLocaleString("es-BO"), pad.left - 8, y + 4);
   }
 
+  // Ejes simples
+  ctx.strokeStyle = "#666666";
+  ctx.beginPath();
+  ctx.moveTo(pad.left, pad.top);
+  ctx.lineTo(pad.left, h - pad.bottom);
+  ctx.lineTo(w - pad.right, h - pad.bottom);
+  ctx.stroke();
+
   // Eje X (meses 0..12)
+  ctx.fillStyle = "#333333";
   ctx.textAlign = "center";
   for (let m = 0; m <= 12; m += 2) {
     const x = xPos(m);
@@ -370,9 +374,9 @@ function drawPaybackChart(res) {
   // Línea de equilibrio (0 Bs)
   const yZero = yPos(0);
   ctx.save();
-  ctx.setLineDash([6, 4]);
-  ctx.strokeStyle = "#c0392b";
-  ctx.lineWidth = 1.6;
+  ctx.setLineDash([5, 4]);
+  ctx.strokeStyle = "#b22222";
+  ctx.lineWidth = 1.5;
   ctx.beginPath();
   ctx.moveTo(pad.left, yZero);
   ctx.lineTo(w - pad.right, yZero);
@@ -380,8 +384,8 @@ function drawPaybackChart(res) {
   ctx.restore();
 
   // Curva de flujo neto acumulado
-  ctx.strokeStyle = "#0f2a4a";
-  ctx.lineWidth = 3;
+  ctx.strokeStyle = "#2b5b84";
+  ctx.lineWidth = 2.5;
   ctx.beginPath();
   pts.forEach((p, idx) => {
     const x = xPos(p.mes);
@@ -395,13 +399,13 @@ function drawPaybackChart(res) {
   const pb = res.resumen.payback_meses;
   if (pb !== null && pb >= 0 && pb <= 12) {
     const xPb = xPos(pb);
-    ctx.fillStyle = "#0f8b6d";
+    ctx.fillStyle = "#2e7d32";
     ctx.beginPath();
-    ctx.arc(xPb, yZero, 6, 0, Math.PI * 2);
+    ctx.arc(xPb, yZero, 5, 0, Math.PI * 2);
     ctx.fill();
 
-    ctx.fillStyle = "#065f46";
-    ctx.font = "bold 12px Segoe UI, sans-serif";
+    ctx.fillStyle = "#1b5e20";
+    ctx.font = "bold 12px Arial, sans-serif";
     ctx.textAlign = pb > 8 ? "right" : "left";
     ctx.fillText(
       `Equilibrio: ${pb} meses (${res.resumen.payback_dias} días)`,
@@ -430,9 +434,9 @@ function drawComparativaChart(res) {
   const yPos = (val) => pad.top + ((maxVal - val) / maxVal) * plotH;
 
   // Grilla
-  ctx.strokeStyle = "#e2e8f0";
-  ctx.fillStyle = "#475569";
-  ctx.font = "12px Segoe UI, sans-serif";
+  ctx.strokeStyle = "#dddddd";
+  ctx.fillStyle = "#444444";
+  ctx.font = "12px Arial, sans-serif";
   for (let i = 0; i <= 4; i++) {
     const v = (maxVal * i) / 4;
     const y = yPos(v);
@@ -444,18 +448,26 @@ function drawComparativaChart(res) {
     ctx.fillText(Math.round(v), pad.left - 8, y + 4);
   }
 
+  // Ejes simples
+  ctx.strokeStyle = "#666666";
+  ctx.beginPath();
+  ctx.moveTo(pad.left, pad.top);
+  ctx.lineTo(pad.left, h - pad.bottom);
+  ctx.lineTo(w - pad.right, h - pad.bottom);
+  ctx.stroke();
+
   // Leyenda
   const series = [
-    { key: "costo_hardware", label: "Hardware (Bs)", color: "#0f2a4a" },
+    { key: "costo_hardware", label: "Hardware (Bs)", color: "#2b5b84" },
     { key: "costo_envio", label: "Envío (Bs)", color: "#c0392b" },
-    { key: "comision_mensual", label: "Comisión 1%/mes", color: "#0f8b6d" },
+    { key: "comision_mensual", label: "Comisión 1%/mes", color: "#2e7d32" },
   ];
 
   let legX = pad.left;
   series.forEach((s) => {
     ctx.fillStyle = s.color;
     ctx.fillRect(legX, 10, 12, 12);
-    ctx.fillStyle = "#1e293b";
+    ctx.fillStyle = "#222222";
     ctx.textAlign = "left";
     ctx.fillText(s.label, legX + 16, 20);
     legX += 135;
@@ -478,14 +490,14 @@ function drawComparativaChart(res) {
       ctx.fillStyle = s.color;
       ctx.fillRect(bx, by, barW, bh);
 
-      ctx.fillStyle = "#1e293b";
-      ctx.font = "bold 11px Segoe UI, sans-serif";
+      ctx.fillStyle = "#222222";
+      ctx.font = "bold 11px Arial, sans-serif";
       ctx.textAlign = "center";
       ctx.fillText(`${Math.round(val)}`, bx + barW / 2, by - 5);
     });
 
-    ctx.fillStyle = "#0f2a4a";
-    ctx.font = "bold 12px Segoe UI, sans-serif";
+    ctx.fillStyle = "#1f3f5c";
+    ctx.font = "bold 12px Arial, sans-serif";
     ctx.textAlign = "center";
     ctx.fillText(item.nombre, center, h - 20);
   });

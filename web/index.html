@@ -3,164 +3,163 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SoundPay Bolivia | Optimización con Método de la Gran M</title>
+  <title>SoundPay Bolivia - Método de la Gran M</title>
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <span class="badge-ubi">UBI · Investigación Operativa</span>
-        <h1>SoundPay Bolivia — Optimización de Aprovisionamiento</h1>
-        <p>Sistema Web de Programación Lineal con el Método de la Gran M</p>
+  <div class="page-wrapper">
+    <header class="site-header">
+      <div class="header-title">
+        <h1>SoundPay Bolivia - Método de la Gran M</h1>
+        <p class="subtitle">Proyecto de Investigación Operativa (UBI · 2026)</p>
       </div>
-      <div class="topbar-actions no-print">
-        <button id="btn-reset" class="btn btn-secondary" type="button">Restaurar Caso Base PDF</button>
-        <button id="btn-csv" class="btn btn-secondary" type="button">Exportar CSV (Excel)</button>
-        <button id="btn-print" class="btn btn-outline" type="button">Imprimir / PDF</button>
+      <div class="header-actions no-print">
+        <button id="btn-reset" class="btn btn-light" type="button">Cargar caso base</button>
+        <button id="btn-csv" class="btn btn-light" type="button">Descargar CSV</button>
+        <button id="btn-print" class="btn btn-light" type="button">Imprimir</button>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <main class="container">
-    <!-- Panel de configuración -->
-    <section class="card">
-      <div class="card-header">
-        <h2>1. Parámetros Técnicos, Comerciales y Restricciones</h2>
-        <div class="mode-selector">
-          <label for="select-modo">Objetivo del Modelo:</label>
+    <main>
+      <fieldset class="box">
+        <legend>1. Datos del problema y restricciones</legend>
+
+        <div class="modo-row">
+          <label for="select-modo">Función objetivo:</label>
           <select id="select-modo">
-            <option value="min_costo">Modo Académico (PDF): Minimizar Costo de Adquisición</option>
-            <option value="max_comision">Modo Gerencial: Maximizar Comisiones Mensuales (1%)</option>
+            <option value="min_costo">Minimizar costo de compra (Caso del informe PDF)</option>
+            <option value="max_comision">Maximizar comisiones mensuales (1%)</option>
           </select>
         </div>
-      </div>
 
-      <div class="global-grid">
-        <div class="field">
-          <label for="input-horas">Capacidad del Taller (horas/mes)</label>
-          <input id="input-horas" type="number" step="0.5" min="1" value="250" />
-        </div>
-        <div class="field">
-          <label for="input-presupuesto">Presupuesto Envíos Gratuitos (Bs/mes)</label>
-          <input id="input-presupuesto" type="number" step="100" min="1" value="7500" />
-        </div>
-        <div class="field">
-          <label for="input-envio">Costo Unitario de Envío (Bs/equipo)</label>
-          <input id="input-envio" type="number" step="1" min="0" value="30" />
-        </div>
-      </div>
-
-      <div class="table-wrap">
-        <table class="param-table">
-          <thead>
-            <tr>
-              <th>Var.</th>
-              <th>Modelo de Terminal</th>
-              <th>Costo Base (Bs)</th>
-              <th>Tiempo Taller (h)</th>
-              <th>Meta Mínima (unid.)</th>
-              <th>Cobros Est./Mes (Bs)</th>
-              <th>Comisión (%)</th>
-            </tr>
-          </thead>
-          <tbody id="tbody-modelos"></tbody>
-        </table>
-      </div>
-
-      <div class="form-footer no-print">
-        <button id="btn-resolver" class="btn btn-primary" type="button">
-          Resolver con Método de la Gran M
-        </button>
-      </div>
-    </section>
-
-    <!-- Estado de solución -->
-    <div id="status-banner" class="status-banner hidden" role="status"></div>
-
-    <!-- Navegación por vistas -->
-    <nav class="tabs no-print" aria-label="Vistas de resultados">
-      <button class="tab-btn active" data-tab="resumen" type="button">Resumen y Sensibilidad</button>
-      <button class="tab-btn" data-tab="granm" type="button">Tablas Gran M Paso a Paso</button>
-      <button class="tab-btn" data-tab="graficos" type="button">Gráficos Financieros</button>
-    </nav>
-
-    <!-- Vista 1: Resumen y sensibilidad -->
-    <section id="tab-resumen" class="tab-panel active">
-      <div class="kpi-grid" id="kpi-grid"></div>
-
-      <div class="two-col">
-        <article class="card">
-          <h3>Modelo Canónico Formulado</h3>
-          <div id="canonical-box" class="canonical-box"></div>
-        </article>
-
-        <article class="card">
-          <h3>Plan Óptimo y Uso de Recursos</h3>
-          <div class="table-wrap">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>Concepto</th>
-                  <th>Resultado</th>
-                  <th>Detalle</th>
-                </tr>
-              </thead>
-              <tbody id="tbody-plan"></tbody>
-            </table>
+        <div class="inputs-globales">
+          <div class="campo">
+            <label for="input-horas">Horas disponibles en taller (h/mes):</label>
+            <input id="input-horas" type="number" step="0.5" min="1" value="250" />
           </div>
-        </article>
-      </div>
+          <div class="campo">
+            <label for="input-presupuesto">Presupuesto para envíos (Bs/mes):</label>
+            <input id="input-presupuesto" type="number" step="100" min="1" value="7500" />
+          </div>
+          <div class="campo">
+            <label for="input-envio">Costo de envío por equipo (Bs):</label>
+            <input id="input-envio" type="number" step="1" min="0" value="30" />
+          </div>
+        </div>
 
-      <article class="card">
-        <h3>Análisis de Sensibilidad y Precios Sombra</h3>
-        <div class="table-wrap">
-          <table class="data-table">
+        <div class="tabla-scroll">
+          <table class="tabla-datos tabla-inputs">
             <thead>
               <tr>
-                <th>Recurso / Restricción</th>
-                <th>Precio Sombra (Fila Z)</th>
-                <th>Interpretación</th>
+                <th>Var.</th>
+                <th>Dispositivo</th>
+                <th>Costo (Bs)</th>
+                <th>Taller (h)</th>
+                <th>Mínimo (unid.)</th>
+                <th>Cobros/mes (Bs)</th>
+                <th>Comisión (%)</th>
               </tr>
             </thead>
-            <tbody id="tbody-sombra"></tbody>
+            <tbody id="tbody-modelos"></tbody>
           </table>
         </div>
-      </article>
-    </section>
 
-    <!-- Vista 2: Tablas Gran M -->
-    <section id="tab-granm" class="tab-panel">
-      <div class="card legend-card">
-        <strong>Leyenda de Pivoteo:</strong>
-        <span class="pill pill-enter">Columna que entra</span>
-        <span class="pill pill-leave">Fila que sale</span>
-        <span class="pill pill-pivot">Elemento Pivote</span>
+        <div class="acciones-form no-print">
+          <button id="btn-resolver" class="btn btn-primary" type="button">
+            Resolver modelo
+          </button>
+        </div>
+      </fieldset>
+
+      <div id="status-banner" class="mensaje-estado hidden" role="status"></div>
+
+      <div class="tabs no-print" role="tablist">
+        <button class="tab-btn active" data-tab="resumen" type="button">Resultados</button>
+        <button class="tab-btn" data-tab="granm" type="button">Tablas Gran M (paso a paso)</button>
+        <button class="tab-btn" data-tab="graficos" type="button">Gráficos</button>
       </div>
-      <div id="iteraciones-container"></div>
-    </section>
 
-    <!-- Vista 3: Gráficos -->
-    <section id="tab-graficos" class="tab-panel">
-      <div class="two-col">
-        <article class="card chart-card">
-          <h3>Curva de Recuperación de la Inversión (Payback)</h3>
-          <p class="chart-sub">Flujo de caja neto acumulado a 12 meses (Inversión inicial vs. Comisiones)</p>
-          <canvas id="chart-payback" width="620" height="360"></canvas>
-        </article>
+      <section id="tab-resumen" class="tab-panel active">
+        <div class="seccion">
+          <h2>Resumen de la solución</h2>
+          <div class="resumen-grid" id="kpi-grid"></div>
+        </div>
 
-        <article class="card chart-card">
-          <h3>Comparativa Unitaria por Dispositivo</h3>
-          <p class="chart-sub">Costo de Hardware vs. Envío Gratuito vs. Comisión Mensual</p>
-          <canvas id="chart-comparativa" width="620" height="360"></canvas>
-        </article>
-      </div>
-    </section>
-  </main>
+        <div class="dos-columnas">
+          <div class="seccion">
+            <h3>Modelo canónico</h3>
+            <div id="canonical-box" class="modelo-texto"></div>
+          </div>
 
-  <footer class="footer">
-    Proyecto Académico de Investigación Operativa · Universidad Boliviana de Informática (2026)
-  </footer>
+          <div class="seccion">
+            <h3>Cantidades y uso de recursos</h3>
+            <div class="tabla-scroll">
+              <table class="tabla-datos">
+                <thead>
+                  <tr>
+                    <th>Concepto</th>
+                    <th>Resultado</th>
+                    <th>Observación</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-plan"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="seccion">
+          <h3>Precios sombra (Análisis de sensibilidad)</h3>
+          <div class="tabla-scroll">
+            <table class="tabla-datos">
+              <thead>
+                <tr>
+                  <th>Restricción / Recurso</th>
+                  <th>Valor en fila Z</th>
+                  <th>Interpretación</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-sombra"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-granm" class="tab-panel">
+        <div class="leyenda-simplex">
+          <strong>Referencias:</strong>
+          <span><i class="cuadro c-entra"></i> Columna que entra</span>
+          <span><i class="cuadro c-sale"></i> Fila que sale</span>
+          <span><i class="cuadro c-pivote"></i> Elemento pivote</span>
+        </div>
+        <div id="iteraciones-container"></div>
+      </section>
+
+      <section id="tab-graficos" class="tab-panel">
+        <div class="dos-columnas">
+          <div class="seccion">
+            <h3>Recuperación de inversión (12 meses)</h3>
+            <p class="nota-grafico">Flujo acumulado considerando compra inicial + envío vs. comisiones mensuales.</p>
+            <div class="canvas-wrap">
+              <canvas id="chart-payback" width="600" height="350"></canvas>
+            </div>
+          </div>
+
+          <div class="seccion">
+            <h3>Comparación por equipo (unitario)</h3>
+            <p class="nota-grafico">Costo del terminal, costo de envío y comisión mensual estimada.</p>
+            <div class="canvas-wrap">
+              <canvas id="chart-comparativa" width="600" height="350"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="pie">
+      SoundPay Bolivia - Aplicación hecha en Python + HTML/CSS/JS para Investigación Operativa (2026)
+    </footer>
+  </div>
 
   <script src="/app.js"></script>
 </body>
